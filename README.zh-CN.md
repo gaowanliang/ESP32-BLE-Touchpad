@@ -2,6 +2,30 @@
 
 # ESP32-BLE-Touchpad
 
+## ESP32-S3 SuperMini 版
+
+使用 TM2334 触摸板、彩色状态屏、两颗功能键和锂电池，支持快速配对、切换蓝牙主机以及 USB 网页控制台。外壳可以 3D 打印。
+
+- [S3 固件、烧录和操作](s3/README.zh-CN.md)
+- [接线示意图、物料和硬件装配](hardware/README.zh-CN.md)
+- [外壳 CAD、STL 和打印说明](hardware/enclosure/README.zh-CN.md)
+
+### 实物
+
+<p align="center">
+  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="触摸板正面" width="270"></a>
+  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="带状态屏和按键的后盖" width="270"></a>
+</p>
+
+<p align="center"><em>左图是完整触摸面，右图是后盖、彩屏与按键。</em></p>
+
+- [观看实物演示（39 秒 · MP4）](assets/demo.mp4)
+
+## 原 ESP32 版
+
+以下是仓库根目录原 ESP32 项目的说明。S3 版的 PlatformIO 工程位于 `s3/` 目录。
+
+
 一个基于 ESP32 的蓝牙触摸板项目，驱动一个 Synaptics 控制器的触摸板，通过蓝牙连接到电脑或者手机，实现鼠标功能。
 
 ## 起因

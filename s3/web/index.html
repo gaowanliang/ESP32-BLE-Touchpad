@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>S3 Touchpad · USB 控制台</title>
+  <link rel="icon" href="avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><img src="avatar.png" width="52" height="52" alt=""><div>
+        <h1>S3 Touchpad</h1><p>USB 控制台</p>
+      </div></div>
+      <div class="connection">
+        <span class="pill" id="connection-state" role="status">未连接</span>
+        <label class="sr-only" for="port">USB 串口</label>
+        <select id="port"><option value="">检测中</option></select>
+        <button id="scan">扫描串口</button>
+        <button id="connect" class="primary" disabled>连接 USB</button>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status">正在检查本机 USB 串口。</p>
+
+    <section class="cards" aria-label="设备概况">
+      <article class="metric"><span class="label">电量估算</span><strong id="battery">—</strong>
+        <progress id="battery-bar" max="100" value="0" aria-label="电量"></progress><small id="voltage">电池端电压</small></article>
+      <article class="metric"><span class="label">供电</span><strong id="power">—</strong><small id="power-detail">USB 检测</small></article>
+      <article class="metric"><span class="label">屏幕</span><strong id="screen">—</strong><small id="page">显示页面</small></article>
+      <article class="metric"><span class="label">触控板</span><strong id="pad">—</strong><small id="hid">鼠标 HID</small></article>
+    </section>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="device-title">
+        <div class="panel-heading"><h2 id="device-title">设备状态</h2><button id="refresh" disabled>读取状态</button></div>
+        <dl class="readings">
+          <div><dt>屏幕亮度档</dt><dd id="brightness">—</dd></div>
+          <div><dt>指针灵敏度</dt><dd id="sensitivity">—</dd></div>
+          <div><dt>滚动方向</dt><dd id="scroll">—</dd></div>
+          <div><dt>多指快捷手势</dt><dd id="gestures">—</dd></div>
+          <div><dt>拖动模式</dt><dd id="drag">—</dd></div>
+          <div><dt>PS/2 收包</dt><dd id="packets">—</dd></div>
+          <div><dt>坏帧 / 接收丢包 / HID 丢包</dt><dd id="errors">—</dd></div>
+          <div><dt>鼠标报告</dt><dd id="reports">—</dd></div>
+        </dl>
+        <p id="updated" class="subtle">连接后自动刷新</p>
+      </section>
+
+      <section class="panel" aria-labelledby="send-title">
+        <div class="panel-heading"><h2 id="send-title">发送数据</h2><button id="wake" disabled>唤醒屏幕</button></div>
+        <form id="send-form">
+          <fieldset class="format"><legend>数据格式</legend>
+            <label><input type="radio" name="format" value="text" checked> UTF-8</label>
+            <label><input type="radio" name="format" value="hex"> HEX</label>
+          </fieldset>
+          <label class="sr-only" for="payload">待发送数据</label>
+          <textarea id="payload" rows="4" spellcheck="false" placeholder="输入命令，例如 t" aria-describedby="payload-hint" maxlength="4096"></textarea>
+          <div class="send-row"><span id="byte-count" class="subtle">0 字节</span><button id="send" class="primary" type="submit" disabled>发送数据</button></div>
+        </form>
+        <p id="payload-hint" class="hint"><code>t</code> 唤醒屏幕，<code>s</code> 读取状态包，<code>?</code> 读取串口诊断文字。</p>
+      </section>
+    </div>
+
+    <section class="panel traffic" aria-labelledby="traffic-title">
+      <div class="panel-heading"><h2 id="traffic-title">通信记录</h2><button id="clear">清空</button></div>
+      <p id="empty-log" class="subtle">连接、手动读取和发送数据后会在这里留下记录。</p>
+      <ol id="log" aria-label="通信事件"></ol>
+      <details><summary>原始状态包</summary><pre id="raw">—</pre></details>
+    </section>
+  </main>
+</body>
+</html>

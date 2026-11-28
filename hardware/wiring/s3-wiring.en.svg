@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1240" viewBox="0 0 1440 1240" role="img" aria-labelledby="title desc">
+<title id="title">ESP32-S3 slim Bluetooth touchpad wiring diagram</title>
+<desc id="desc">Signal wiring to the TM2334, MSP0961 and switches. Power wiring shows the 1S battery, toggle and ADC divider. Connect by pin name.</desc>
+<style>text{font-family:Inter,'Microsoft YaHei','Noto Sans CJK SC',sans-serif}</style>
+<rect x="0" y="0" width="1440" height="1240" rx="0" fill="#edf2f7" stroke="none"/>
+<rect x="32" y="28" width="1376" height="96" rx="17" fill="#152841" stroke="none"/>
+<text x="58" y="77" font-size="37" font-weight="760" fill="#ffffff" text-anchor="start">ESP32-S3 Slim Bluetooth Touchpad</text>
+<text x="60" y="105" font-size="18" font-weight="500" fill="#c7d7ea" text-anchor="start">SuperMini / TM2334 / MSP0961</text>
+<text x="1376" y="83" font-size="24" font-weight="650" fill="#e4eefb" text-anchor="end">Wiring diagram</text>
+<rect x="32" y="143" width="1376" height="623" rx="16" fill="#fff" stroke="#c9d6e4"/>
+<text x="58" y="185" font-size="25" font-weight="750" fill="#152841" text-anchor="start">Signal wiring</text>
+<text x="1375" y="184" font-size="18" font-weight="500" fill="#536981" text-anchor="end">Connect by pin name. Positions are schematic.</text>
+<rect x="60" y="203" width="373" height="511" rx="13" fill="#f2f6fb" stroke="#d4deeb"/>
+<text x="82" y="236" font-size="25" font-weight="750" fill="#152841" text-anchor="start">ESP32-S3 SuperMini</text>
+<text x="82" y="261" font-size="18" font-weight="500" fill="#536981" text-anchor="start">3.3 V GPIO</text>
+<rect x="801" y="203" width="575" height="115" rx="13" fill="#edf8ff" stroke="#c9e3f2"/>
+<text x="824" y="236" font-size="23" font-weight="750" fill="#066992" text-anchor="start">Synaptics TM2334  ·  PS/2</text>
+<text x="1354" y="236" font-size="17" font-weight="650" fill="#066992" text-anchor="end">+3VS → 3V3  /  GND → GND</text>
+<rect x="801" y="331" width="575" height="238" rx="13" fill="#f4effb" stroke="#ded3ef"/>
+<text x="824" y="361" font-size="23" font-weight="750" fill="#6443a3" text-anchor="start">MSP0961  ·  ST7735S TFT</text>
+<text x="1354" y="361" font-size="17" font-weight="650" fill="#6443a3" text-anchor="end">VCC → 3V3  /  GND → GND</text>
+<rect x="801" y="582" width="575" height="132" rx="13" fill="#edf8f4" stroke="#cce7dc"/>
+<text x="824" y="610" font-size="23" font-weight="750" fill="#187a63" text-anchor="start">Tactile switches</text>
+<text x="1354" y="608" font-size="17" font-weight="650" fill="#187a63" text-anchor="end">6 × 6 × 2.5 mm · Press to ground</text>
+<text x="404" y="274" font-size="21" font-weight="720" fill="#066992" text-anchor="end">GPIO4</text>
+<polyline points="433,267 801,267" fill="none" stroke="#066992" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="267" r="4.5" fill="#fff" stroke="#066992" stroke-width="2"/>
+<circle cx="801" cy="267" r="4.5" fill="#fff" stroke="#066992" stroke-width="2"/>
+<text x="824" y="274" font-size="21" font-weight="720" fill="#066992" text-anchor="start">CLK</text>
+<text x="1354" y="273" font-size="17" font-weight="500" fill="#536981" text-anchor="end">PS/2 open-drain clock</text>
+<text x="404" y="305" font-size="21" font-weight="720" fill="#066992" text-anchor="end">GPIO5</text>
+<polyline points="433,298 801,298" fill="none" stroke="#066992" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="298" r="4.5" fill="#fff" stroke="#066992" stroke-width="2"/>
+<circle cx="801" cy="298" r="4.5" fill="#fff" stroke="#066992" stroke-width="2"/>
+<text x="824" y="305" font-size="21" font-weight="720" fill="#066992" text-anchor="start">DATA</text>
+<text x="1354" y="304" font-size="17" font-weight="500" fill="#536981" text-anchor="end">PS/2 open-drain data</text>
+<text x="404" y="396" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO12</text>
+<polyline points="433,389 801,389" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="389" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="389" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="396" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">SCL</text>
+<text x="1354" y="395" font-size="17" font-weight="500" fill="#536981" text-anchor="end">SPI SCK</text>
+<text x="404" y="427" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO11</text>
+<polyline points="433,420 801,420" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="420" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="420" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="427" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">SDA</text>
+<text x="1354" y="426" font-size="17" font-weight="500" fill="#536981" text-anchor="end">SPI MOSI</text>
+<text x="404" y="458" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO10</text>
+<polyline points="433,451 801,451" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="451" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="451" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="458" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">CS</text>
+<text x="1354" y="457" font-size="17" font-weight="500" fill="#536981" text-anchor="end">SPI chip select</text>
+<text x="404" y="489" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO6</text>
+<polyline points="433,482 801,482" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="482" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="482" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="489" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">DC</text>
+<text x="1354" y="488" font-size="17" font-weight="500" fill="#536981" text-anchor="end">Data / command</text>
+<text x="404" y="520" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO7</text>
+<polyline points="433,513 801,513" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="513" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="513" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="520" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">RES</text>
+<text x="1354" y="519" font-size="17" font-weight="500" fill="#536981" text-anchor="end">Controller reset</text>
+<text x="404" y="551" font-size="21" font-weight="720" fill="#6443a3" text-anchor="end">GPIO8</text>
+<polyline points="433,544 801,544" fill="none" stroke="#6443a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="544" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<circle cx="801" cy="544" r="4.5" fill="#fff" stroke="#6443a3" stroke-width="2"/>
+<text x="824" y="551" font-size="21" font-weight="720" fill="#6443a3" text-anchor="start">BLK</text>
+<text x="1354" y="550" font-size="17" font-weight="500" fill="#536981" text-anchor="end">MSP0961 backlight input</text>
+<text x="404" y="643" font-size="21" font-weight="720" fill="#187a63" text-anchor="end">GPIO2</text>
+<polyline points="433,636 853,636" fill="none" stroke="#187a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="853,636 907,624" fill="none" stroke="#187a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="913,636 978,636" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="636" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<circle cx="853" cy="636" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<circle cx="913" cy="636" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<polyline points="978,625 978,640" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="966,640 990,640" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970,645 986,645" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="974,650 982,650" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1020" y="643" font-size="19" font-weight="650" fill="#187a63" text-anchor="start">A · Internal pull-up</text>
+<text x="404" y="674" font-size="21" font-weight="720" fill="#187a63" text-anchor="end">GPIO9</text>
+<polyline points="433,667 853,667" fill="none" stroke="#187a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="853,667 907,655" fill="none" stroke="#187a63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="913,667 978,667" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="667" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<circle cx="853" cy="667" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<circle cx="913" cy="667" r="4.5" fill="#fff" stroke="#187a63" stroke-width="2"/>
+<polyline points="978,656 978,671" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="966,671 990,671" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="970,676 986,676" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="974,681 982,681" fill="none" stroke="#536981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1020" y="674" font-size="19" font-weight="650" fill="#187a63" text-anchor="start">B · Internal pull-up</text>
+<text x="404" y="700" font-size="20" font-weight="670" fill="#536981" text-anchor="end">GPIO13</text>
+<polyline points="433,693 801,693" fill="none" stroke="#a1afbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="824" y="700" font-size="17" font-weight="500" fill="#536981" text-anchor="start">Former C input. Leave unconnected on new builds.</text>
+<rect x="60" y="725" width="1316" height="28" rx="5" fill="#edf5fa" stroke="none"/>
+<text x="76" y="745" font-size="16" font-weight="600" fill="#274360" text-anchor="start">PS/2 pull-ups: if the touchpad has no suitable pull-ups, connect CLK and DATA to 3V3 through a separate 4.7 kΩ resistor each.</text>
+<rect x="32" y="783" width="1376" height="425" rx="16" fill="#fff" stroke="#c9d6e4"/>
+<text x="58" y="824" font-size="25" font-weight="750" fill="#152841" text-anchor="start">Power and battery sensing</text>
+<text x="1375" y="824" font-size="18" font-weight="500" fill="#536981" text-anchor="end">1S battery · On-board USB-C charging · Common ground</text>
+<rect x="64" y="866" width="224" height="242" rx="12" fill="#fff6ee" stroke="#edd6c5"/>
+<text x="86" y="917" font-size="29" font-weight="750" fill="#bd4828" text-anchor="start">423450</text>
+<text x="86" y="949" font-size="18" font-weight="500" fill="#274360" text-anchor="start">Protected 1S Li-ion</text>
+<text x="86" y="980" font-size="20" font-weight="650" fill="#274360" text-anchor="start">3.7 V / 800 mAh</text>
+<text x="266" y="891" font-size="22" font-weight="750" fill="#bd4828" text-anchor="end">+</text>
+<text x="266" y="1084" font-size="22" font-weight="750" fill="#536981" text-anchor="end">−</text>
+<circle cx="288" cy="885" r="4.5" fill="#fff" stroke="#bd4828" stroke-width="2"/>
+<circle cx="288" cy="1078" r="4.5" fill="#fff" stroke="#536981" stroke-width="2"/>
+<text x="356" y="852" font-size="18" font-weight="650" fill="#274360" text-anchor="start">SPDT power switch</text>
+<polyline points="293,885 362,885 437,868" fill="none" stroke="#bd4828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="437,868 1124,868" fill="none" stroke="#bd4828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="362" cy="885" r="4.5" fill="#fff" stroke="#bd4828" stroke-width="2"/>
+<circle cx="437" cy="868" r="4.5" fill="#fff" stroke="#bd4828" stroke-width="2"/>
+<circle cx="437" cy="912" r="4.5" fill="#fff" stroke="#536981" stroke-width="2"/>
+<text x="465" y="919" font-size="17" font-weight="500" fill="#536981" text-anchor="start">OFF terminal open</text>
+<text x="581" y="858" font-size="17" font-weight="670" fill="#bd4828" text-anchor="start">ON terminal to B+</text>
+<rect x="1124" y="845" width="251" height="284" rx="12" fill="#f2f6fb" stroke="#d4deeb"/>
+<text x="1145" y="876" font-size="23" font-weight="750" fill="#bd4828" text-anchor="start">B+</text>
+<text x="1145" y="912" font-size="20" font-weight="700" fill="#152841" text-anchor="start">SuperMini power</text>
+<text x="1145" y="937" font-size="17" font-weight="500" fill="#536981" text-anchor="start">Use on-board USB-C</text>
+<text x="1145" y="995" font-size="20" font-weight="720" fill="#a36b08" text-anchor="start">GPIO1 · ADC</text>
+<text x="1145" y="1114" font-size="21" font-weight="730" fill="#536981" text-anchor="start">B− / GND</text>
+<polyline points="293,1078 336,1078 336,1107 1124,1107" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1124" cy="868" r="4.5" fill="#fff" stroke="#bd4828" stroke-width="2"/>
+<circle cx="1124" cy="1107" r="4.5" fill="#fff" stroke="#536981" stroke-width="2"/>
+<polyline points="718,868 718,899" fill="none" stroke="#bd4828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="718" cy="868" r="4.5" fill="#bd4828" stroke="#bd4828" stroke-width="2"/>
+<polyline points="718,899 718,907" fill="none" stroke="#bd4828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="710" y="907" width="16" height="43" rx="2" fill="#fff" stroke="#bd4828"/>
+<polyline points="718,950 718,958" fill="none" stroke="#bd4828" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="683" y="936" font-size="19" font-weight="730" fill="#bd4828" text-anchor="end">220 kΩ</text>
+<polyline points="718,958 718,1019" fill="none" stroke="#a36b08" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="718,988 1124,988" fill="none" stroke="#a36b08" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="718" cy="988" r="4.5" fill="#a36b08" stroke="#a36b08" stroke-width="2"/>
+<circle cx="1124" cy="988" r="4.5" fill="#fff" stroke="#a36b08" stroke-width="2"/>
+<polyline points="718,1019 718,1027" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="710" y="1027" width="16" height="45" rx="2" fill="#fff" stroke="#536981"/>
+<polyline points="718,1072 718,1080" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="718,1080 718,1107" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="718" cy="1107" r="4.5" fill="#536981" stroke="#536981" stroke-width="2"/>
+<text x="683" y="1057" font-size="19" font-weight="730" fill="#536981" text-anchor="end">100 kΩ</text>
+<polyline points="927,988 927,1031" fill="none" stroke="#a36b08" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="908,1031 946,1031" fill="none" stroke="#a36b08" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="908,1041 946,1041" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="927,1041 927,1107" fill="none" stroke="#536981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="927" cy="988" r="4.5" fill="#a36b08" stroke="#a36b08" stroke-width="2"/>
+<circle cx="927" cy="1107" r="4.5" fill="#536981" stroke="#536981" stroke-width="2"/>
+<text x="958" y="1042" font-size="19" font-weight="730" fill="#536981" text-anchor="start">100 nF</text>
+<text x="373" y="1010" font-size="20" font-weight="720" fill="#a36b08" text-anchor="start">ADC × 3.2 ≈ battery V</text>
+<text x="373" y="1040" font-size="17" font-weight="500" fill="#536981" text-anchor="start">4.20 V yields 1.31 V at ADC</text>
+<rect x="60" y="1145" width="1316" height="46" rx="7" fill="#f2f6fb" stroke="none"/>
+<text x="78" y="1174" font-size="16" font-weight="600" fill="#274360" text-anchor="start">3V3 feeds TFT VCC, TM2334 +3VS and the pull-ups. TFT, TM2334, buttons and battery share ground. Set the switch to ON to charge.</text>
+</svg>

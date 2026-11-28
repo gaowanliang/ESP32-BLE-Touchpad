@@ -2,6 +2,30 @@
 
 # ESP32-BLE-Touchpad
 
+## ESP32-S3 SuperMini edition
+
+A battery-powered TM2334 Bluetooth touchpad with a color status display, two functional buttons, quick host selection, a local USB console and a printable low-profile case.
+
+- [S3 build, flash and controls](s3/README.md)
+- [Wiring diagram, parts and hardware assembly](hardware/README.md)
+- [Enclosure CAD, STL and print instructions](hardware/enclosure/README.md)
+
+### Prototype
+
+<p align="center">
+  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="Front touch surface" width="270"></a>
+  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="Rear cover with the status screen and buttons" width="270"></a>
+</p>
+
+<p align="center"><em>The touch surface is on the left. The rear cover, display and buttons are on the right.</em></p>
+
+- [Watch the prototype demo (39 seconds · MP4)](assets/demo.mp4)
+
+## Original ESP32 edition
+
+The rest of this page describes the original ESP32 firmware in the repository root. The S3 PlatformIO project lives in the `s3/` directory.
+
+
 An ESP32-based Bluetooth touchpad project that drives a Synaptics controller touchpad to connect to a computer or mobile phone via Bluetooth, providing mouse functionality.
 
 ## Motivation
