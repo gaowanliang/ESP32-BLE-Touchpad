@@ -1,82 +1,183 @@
-[English](README.md) | 简体中文
+[English](readme.md) · 简体中文
 
 # ESP32-BLE-Touchpad
 
-## ESP32-S3 SuperMini 版
+基于 ESP32-S3 SuperMini 和 Synaptics TM2334 的超薄蓝牙触摸板。内置彩色状态屏、两颗功能键和锂电池，支持蓝牙主机切换，外壳可 3D 打印。
 
-使用 TM2334 触摸板、彩色状态屏、两颗功能键和锂电池，支持快速配对、切换蓝牙主机以及 USB 网页控制台。外壳可以 3D 打印。
-
-- [S3 固件、烧录和操作](s3/README.zh-CN.md)
-- [接线示意图、物料和硬件装配](hardware/README.zh-CN.md)
-- [外壳 CAD、STL 和打印说明](hardware/enclosure/README.zh-CN.md)
-
-### 实物
+## 实物演示
 
 <p align="center">
-  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="触摸板正面" width="270"></a>
-  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="带状态屏和按键的后盖" width="270"></a>
+  <a href="assets/demo.mp4"><img src="assets/demo-preview.webp" alt="触摸板实物演示的动图预览" width="560"></a>
+</p>
+
+<p align="center"><a href="assets/demo.mp4">打开完整有声视频（39 秒 · MP4）</a></p>
+
+<p align="center">
+  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="触摸板正面" width="240"></a>
+  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="带状态屏和按键的后盖" width="240"></a>
 </p>
 
 <p align="center"><em>左图是完整触摸面，右图是后盖、彩屏与按键。</em></p>
 
-- [观看实物演示（39 秒 · MP4）](assets/demo.mp4)
+## 接线与物料
 
-## 原 ESP32 版
+**S3 接线以这组引脚为准。TM2334 的 CLK 接 GPIO4，DATA 接 GPIO5。** 图中的位置用于标识信号名，焊盘布局以实物丝印为准。首样 TM2334 的 FPC 第 1～4 脚依次为 +3VS、CLK、DATA、GND，接线前确认 Pin 1。MSP0961 的 SCL 和 SDA 分别是 SPI SCK 和 MOSI。
 
-以下是仓库根目录原 ESP32 项目的说明。S3 版的 PlatformIO 工程位于 `s3/` 目录。
+![ESP32-S3 超薄蓝牙触摸板接线示意图](hardware/wiring/s3-wiring.png)
 
+[可编辑接线图（SVG）](hardware/wiring/s3-wiring.svg)
 
-一个基于 ESP32 的蓝牙触摸板项目，驱动一个 Synaptics 控制器的触摸板，通过蓝牙连接到电脑或者手机，实现鼠标功能。
+| 模块 | ESP32-S3 SuperMini 引脚 |
+| --- | --- |
+| TM2334 PS/2 | CLK → **GPIO4**，DATA → **GPIO5** |
+| MSP0961 SPI | SCL → GPIO12，SDA → GPIO11，CS → GPIO10，DC → GPIO6，RES → GPIO7，BLK → GPIO8 |
+| 按键 | A → GPIO2，B → GPIO9，按下时接 GND。GPIO13 对应第三个机械位置，可留空 |
+| 电量检测 | GPIO1 接 220 kΩ／100 kΩ 分压中点，100 nF 并接到 GND |
+| 电源 | TFT VCC 和 TM2334 +3VS 接 3V3。所有模块共地 |
 
-## 起因
+### 物料
 
-我从淘宝上买了个旧的联想 S41 笔记本上的拆机触摸板 TM2334，带邮费只要 16 块钱。我想做一个蓝牙触摸板，可以连接到手机或者电脑上使用。这个触摸板属于点击板（clickpad），不是传统的按键式触摸板，所以我需要一个模块来模拟鼠标左键和右键。我手里正好有之前从舍友那里拿到（白嫖）的 ESP32 开发板，所以我决定用 ESP32 来实现这个功能。
+| 数量 | 部件 | 规格及用途 |
+| ---: | --- | --- |
+| 1 | 主控 | ESP32-S3 SuperMini，USB-C、单节电池充电电路，首样为 4 MB Flash |
+| 1 | 触摸板 | Synaptics TM2334，3.3 V PS/2，保留原触摸面和机械点击 |
+| 1 | 显示屏 | MSP0961，0.96 英寸 IPS，ST7735S，80 × 160，8 针 SPI，无排针 |
+| 1 | 电池 | 423450，单节 3.7 V 标称、800 mAh，带保护板，首样含保护板约 51 × 34 × 4.2 mm |
+| 2 | 轻触开关 | 6 × 6 × 2.5 mm，A 和 B。外壳另有原 C 键位置 |
+| 1 | 电源开关 | 三脚两档 SPDT，公共端接电池正极，一个档接 B+，另一档悬空 |
+| 各 1 | 电量采样 | 220 kΩ、100 kΩ 和 100 nF。分压接开关后的 B+ |
+| 按需 2 | PS/2 上拉 | 4.7 kΩ。CLK 和 DATA 缺少合适的上拉时分别接到 3V3 |
+| 4 | 后盖螺钉 | M2 × 4，90° 沉头，含头总长 4 mm |
+| 按需 | 装配耗材 | 细绝缘导线、薄绝缘软垫、可拆的电池固定胶条 |
 
-目前的大多数笔记本触控板由 Synaptics 制造，通常使用 PS/2 接口。默认情况下（即在没有任何特殊驱动程序的情况下），它们通常可以模拟常规的 PS/2 鼠标，即可以报告手指移动和按钮点击，但仅此而已。要实现我们通常在笔记本电脑上用到的多指手势，我们需要自己实现。
+## 编译与烧录
 
-## 功能清单
+使用 PlatformIO。命令在仓库根目录运行。
 
-> [!NOTE]
-> 由于我日常使用的是 Windows 系统，所以我只实现了 Windows 系统下的鼠标功能，其他系统暂未测试。
+~~~powershell
+pio run -d s3 -e s3-supermini
+pio run -d s3 -e s3-supermini -t upload --upload-port COM5
+~~~
 
-- [x] 鼠标移动
-- [ ] 按动左下角的区域作为鼠标左键，按动右下角的区域作为鼠标右键（封壳之后再实现，目前按起来比较困难）
-- [x] 轻触作为点击
-  - [x] 单指轻触作为鼠标左键
-  - [x] 两指轻触作为鼠标右键
-  - [x] 三指轻触作为鼠标中键
-  - [x] 屏蔽手掌误触
-- [x] 滚动
-  - [x] 两指上下滑动来作为垂直方向的滚动
-  - [x] 两指左右滑动来作为水平方向的滚动
-- [ ] 三指手势
-  - [ ] 三指左右移动来切换应用（通过发送 Alt + Tab 实现）
-  - [ ] 三指上下移动来显示桌面或回到应用（通过发送 Win + Tab 和 Win + D 实现）
-- [x] 轻触一下，然后移动手指来实现拖拽
-- [ ] 放大和缩小
-- [ ] 休眠模式
+将 `COM5` 换成系统识别的端口。标准烧录适用于使用本项目分区配置的板子。已有其他固件且需要保留时，先核对实际 Flash 大小、分区表和启动分区，再选择写入地址。USB 串口为 115200。
 
-## 编译
+## 外壳打印与装配
 
-该程序通过 PlatformIO 编译，你可以通过 VSCode 安装 PlatformIO 插件来编译。项目已经配置好了 `platformio.ini` 文件，你只需要打开项目文件夹，然后点击 PlatformIO 的 `Build` 按钮即可编译。
+四螺钉版外壳 CAD 外廓为 **106.62 × 71.67 × 9.20 mm**，含拨杆的宽度为 72.37 mm。外壳有三个机械按键位置，这版固件使用 A 和 B。
 
-你需要修改 `src/main.cpp` 文件中的 第 48 行 和 第 49 行，将 `CLOCK_PIN` 和 `DATA_PIN` 改为你的实际引脚。
+[中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.jpg)
 
-```cpp
-const int CLOCK_PIN = 23;
-const int DATA_PIN = 5;
-```
+### 装配顺序
 
-## 贡献
+<p align="center">
+  <a href="assets/3.jpeg"><img src="assets/3.jpeg" alt="实物开盖后可见电池、主控、轻触开关和手焊线束" width="400"></a>
+</p>
 
-欢迎提交问题和拉取请求来改进项目。
+<p align="center"><em>开盖实物参考。电池和屏幕引线留有拆盖余量。</em></p>
 
-## 感谢
+1. 先用 USB 给主控烧录，确认蓝牙广播和串口，再断电接屏幕与触摸板。第一次上电先检查 3V3 和 GND，确认 TFT 颜色、方向和四边完整。
+2. 接 A、B，并测试短按和长按。四脚轻触开关从两个不同的触点组各接一脚，一脚接 GPIO，另一脚接 GND。GPIO13 是原 C 键位置，这版固件停用，复刻时可空着。
+3. 断开 USB 后接电池、拨动开关及分压。电池负极接 B−／GND，USB 与电池正极经板载充电电路相连。开机档接通电池才能充电。关机档断开电池，USB 仍可供电。确认充电芯片、极性、充电电流及 3.3 V 稳压器负载能力与所用电池和模块匹配。
+4. 分压应满足 `V_BAT ≈ V_ADC × 3.2`。用实测电池端电压校准 ADC。首样固件在估算为 4.248 V 时显示 100%。充电终止和过充保护由硬件负责。
+5. 正常使用后再装壳。检查轻触开关可以回弹、线束避开舌片及触摸板活动面，电池与盖板留有装配空间。CAD 名义厚度为 9.20 mm，以打印实物为准。
 
-[@delingren 的 synaptics_touchpad 项目](https://github.com/delingren/synaptics_touchpad)
+MSP0961 的 BLK 接到模组板载背光控制输入。其他屏幕模组须核对 BLK 电路和电流，再决定 GPIO8 的驱动接法。[MSP0961 模组资料](https://www.lcdwiki.com/zh/0.96inch_IPS_Module) · [厂家原理图](https://www.lcdwiki.com/res/MSP0961/0.96inch_IPS_Schematic.pdf)
 
-[@T-vK 的 ESP32-BLE-Mouse 项目](https://github.com/T-vK/ESP32-BLE-Mouse)
+默认充电动画可从电脑 USB 数据帧检测外部供电。墙插和充电宝要自动触发动画时，需另外接入 3.3 V 逻辑级 VBUS 检测信号，共地，并设置固件的 `TOUCHPAD_VBUS_SENSE_GPIO`。检测电路须区分 USB VBUS 与电池回灌。USB 5 V 禁止直接接到 ESP32-S3 GPIO。[Espressif VBUS 检测说明](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html)
 
-## 许可证
+### 打印与装配
 
-该项目基于 MIT 许可证，详细信息请参阅[LICENSE](LICENSE)文件。
+1. 按 STL 现有方向切片。首样可用普通 PETG、0.4 喷嘴、0.16 左右层高。给中框弹片、轻触开关托座和 USB‑C 上沿局部支撑。清理后盖舌片槽、屏窗及四角螺钉孔，逐颗确认舌片能独立回弹。安装电气件前完成中框四个盲孔的攻牙和清屑。
+2. 中框中放原触摸板。用约 0.13 的薄双面胶固定后缘两个定位台和前区两个弹片岛，周边活动缝保持畅通。先将 S3 背面电池管理焊点的引线沿中央空区引出，再将 SuperMini 放到定位台上，从内侧把 USB‑C 推到中框下半槽。合盖后用薄绝缘软垫轻压 PCB 边缘。压合前试按触摸板，确认实际焊点与线束不会擦到触摸板背面。
+3. 用约 0.16 mm 的绝缘胶层将 A、B 轻触开关分别平装在中框托座。第三个位置可留空。焊脚朝舌片的两个长边，导线沿托座间的空档进入中央走线区，避开触头和舌片末端的止挡。拨动开关按凹槽对中后固定，先检查两个端位。屏幕从后盖内侧直放，排线朝左并保持原折弯形状，PCB 用角部定位和可拆绝缘胶固定。按 PCB 实厚调整胶垫厚度，模型名义值约 0.20，以屏幕正面和后盖齐平为准。
+4. 电池用可拉胶条定位在后盖，导线沿中间走线区布置，屏幕和电池留出开盖需要的线长。将后盖与中框的四个孔对齐后垂直放下，先将四颗螺钉各旋入少许，再对角轻拧到贴合。拆卸时先拔线缆，卸下四颗螺钉，再垂直提起后盖。
+5. 空壳先试点击。在原圆形开关正下方，承压柱可用薄 PET 垫片微调，每次约 0.05。两侧止挡应在开关已经触发、弹片仍能回弹时接触板底。逐颗试按后盖功能键，确认每颗能在碰到止挡前触发并复位。放到桌面上，已安装的功能键应保持释放。
+
+<details>
+<summary>结构尺寸与配合间隙</summary>
+
+| 位置 | 结构与名义值 |
+| --- | --- |
+| 触摸板机械点击 | 后缘两块定位台固定触摸板，前区两片弹片托住 PCB。按触摸板前缘，原圆形开关向后盖上的承压柱移动。静态触发间隙 0.10，限位台给板底约 0.39 的下压空间。两片弹片均与中框一体打印。 |
+| 后盖三颗功能键 | 三颗 6 × 6 × 2.50 轻触开关沿屏幕所在长边一字排开，中心间距 18。每颗开关平装在独立托座上。舌片参考 Radxa X4 外壳的细长比例和圆角收口，正面宽 4.0，U 形槽宽 0.64，薄区厚 0.87，外表面与后盖齐平。触头初始间隙 0.18，每个舌片末端各有一道止挡。 |
+| 电源拨杆 | 侧面拨槽，按 8.8 × 4.5 本体和 4.0 长拨柄建模。拨柄外端伸出侧壁 0.70，可用指腹横拨。左右各检查了 1.7 的行程，三个接脚朝壳内。 |
+| USB‑C | 外口按插座端面收为 8.75 × 3.10，四角 R1.15。外侧塑料遮边挡住 PCB，内侧 9.54 × 3.76 让出插座壳体。插座端面在侧壁内约 0.49，开口上沿由后盖补齐，插座原金属屏蔽壳保留。 [GCT USB4105 机械图](https://gct.co/files/drawings/usb4105.pdf) |
+| S3 背面走线 | SuperMini 安装面抬高 0.74。PCB 背面与触摸板静态间距 1.52，触摸板压到限位时，PCB 覆盖范围内最小约 1.15。朝电池的中间通道通过 2.5 宽 × 1.0 高包络检查，可从 S3 背面引到中央走线区。 |
+| S3 顶柱与限位 | 底板内侧的 4.30 × 3.90 圆角顶柱对准 S3 芯片中心，柱端与芯片面之间留 0.15，装配时贴约 0.20 厚的薄绝缘软垫。板尾使用独立的 1.45 × 2.85 圆角矩形挡块，位置朝壳体中央移了 4.11，沿 USB‑C 轴向留 0.10 名义间隙。 |
+| 电池 | 含保护板 51 × 34 × 4.2 名义包络。用后盖围挡和可拉胶条定位。与触摸板之间最薄处剩约 1.6 的名义空间，走线从保护板端进中央空区。 |
+| IPS 彩屏 | PCB 按 30.00 × 24.04 建模，四个 Ø2.0 安装孔中心距 24.80 × 18.80。含左侧排线的安装外廓为 28.40 × 13.50，后盖外窗为 28.80 × 13.90，四周各留 0.20。屏幕正面直接与后盖齐平。屏幕正面至 PCB 背面为实测 3.00，PCB 厚度按 1.10 估计。 |
+| 屏幕背面元件 | PCB 背后按元件及排线最多凸出 1.50 校核，照片中的贴片和排线在模型中用估算占位表示。 |
+| 天线 | SuperMini 的天线朝中央净空，和新增加的屏幕及电池金属件在 XY 平面上留开。原触摸板跨过天线上方，整机蓝牙距离需要实测。 [Espressif ESP32‑S3 天线布局指南](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html) |
+| 后盖固定 | 四角用 M2 × 4、90° 沉头螺钉，4 mm 为含头总长，按头径 Ø3.80 选。后盖有 Ø2.30 通孔与沉头孔，中框为 Ø1.65 × 3.55 盲底孔，按 M2 × 0.4 攻牙。CAD 中螺钉头比外表面低 0.17，名义啮合深度 2.82。拆下四颗螺钉即可将后盖直提。 [M2 × 4 沉头螺钉尺寸参考](https://www.ettinger.de/en/product-datasheet/64f6f687cba51886b09c6386e61ebb11/create) |
+
+</details>
+
+<details>
+<summary>从参数源重新生成外壳</summary>
+
+在仓库根目录执行。CadQuery 2.8.0 可直接生成两件外壳和屏窗 DXF。
+
+~~~powershell
+python -m pip install cadquery==2.8.0
+python hardware/enclosure/tm2334_case.py --out export
+~~~
+
+如需生成含元件包络的整机装配，请自行准备适配的 TM2334 和 SuperMini STEP，再同时提供两个参数。
+
+~~~powershell
+python hardware/enclosure/tm2334_case.py --touch path/to/tm2334.step --esp path/to/supermini.step --out export
+~~~
+
+</details>
+
+## 按键与蓝牙
+
+TM2334 的 PS/2 接收、HID 上报和屏幕分开调度。屏幕亮起时暂停触摸输入，熄屏后如果手指还在触摸面上，先抬手再操作。
+
+| 场景 | A 短按 | A 长按 | B 短按 | B 长按 |
+| --- | --- | --- | --- | --- |
+| 状态页 | 查看状态，USB 供电时可查看供电动画 | 打开设置 | 可配置快捷功能 | 打开蓝牙设备列表 |
+| 设置 | 进入或保存 | 回到状态页 | 下一项 | 上一项 |
+| 蓝牙列表 | 确认设备或添加设备 | 回到状态页 | 下一项 | 上一项 |
+| 蓝牙等待 | 取消 | 返回状态页 | — | — |
+
+首配时从蓝牙列表选 **Add device**，在主机设置中添加 **S3 Touchpad**。配对窗口与倒计时亮屏最多 90 秒，完成或取消后显示结果约 4 秒。已配对主机按地址末四位区分。选择主机后等待它发起重连，必要时在该主机的设置中点连接。等待 20 秒无结果时恢复原来的选择。最多保留 15 条配对记录，同时控制一台主机。
+
+设置包含灵敏度、滚动方向、手势、亮度、B 键功能、拖动模式和清除配对。默认单指拖选操作为轻点抬手后在原位置附近再落指滑动。可通过 **Drag mode** 改用三指或机械按压。
+
+## USB 网页控制台
+
+~~~powershell
+python -m pip install -r s3/web/requirements.txt
+python s3/web/serve.py
+~~~
+
+打开 [本机控制台](http://127.0.0.1:8765/)，连接对应串口，读取状态或发送数据。`t` 唤醒屏幕，`s` 读取原始诊断，`?` 读取文字诊断。
+
+网页前台每 2 秒刷新一次状态，发送内容支持 UTF-8 和 HEX。端口占用时可以用 `python s3/web/serve.py --port 8766`。烧录前先断开网页串口。`S3_STATUS` 行携带 56 字节状态包的十六进制文本。
+
+## 可选配置与验证
+
+可在 `s3/platformio.ini` 的 `build_flags` 加入对应的 `-D` 宏。
+
+| 宏 | 默认值 | 用途 |
+| --- | ---: | --- |
+| `TOUCHPAD_TFT_ROTATION` | 1 | 横屏朝向，倒转安装可用 3 |
+| `TOUCHPAD_TFT_X_OFFSET` / `TOUCHPAD_TFT_Y_OFFSET` | 0 / 24 | MSP0961 首样的显示偏移 |
+| `TOUCHPAD_TFT_INVERT` | 0 | 屏幕颜色极性 |
+| `TOUCHPAD_BLK_DIRECT` | 1 | 在 MSP0961 上用 GPIO8 控制背光 |
+| `TOUCHPAD_BATTERY_CAL_PERCENT` | 100 | ADC 电压校准比例 |
+| `TOUCHPAD_VBUS_SENSE_GPIO` | -1 | 可选 VBUS 检测输入，按实际接线选择 |
+
+### 手势回归测试
+
+~~~powershell
+g++ -std=c++11 -Wall -Wextra -Is3/src s3/src/touch_gestures.cpp s3/test/host/gesture_tests.cpp -o gesture-tests
+.\gesture-tests
+~~~
+
+原型实机已验证 Windows 自动回连、单指移动和轻点、轻点拖选、双指滚动、A／B 菜单、配对窗口取消后保留旧记录，以及亮屏时屏蔽触摸。双主机切换、实际充电电流、整机续航和其他系统兼容性仍待验证。
+
+## 致谢与许可证
+
+固件使用 [MIT](LICENSE)，外壳及接线图使用[硬件 MIT 许可证](hardware/LICENSE)。组件资料及依赖归属见[致谢](s3/NOTICE.md)。
