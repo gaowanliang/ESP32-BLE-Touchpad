@@ -19,6 +19,31 @@ A slim Bluetooth touchpad built around the ESP32-S3 SuperMini and Synaptics TM23
 
 <p align="center"><em>The touch surface is on the left. The rear cover, display and buttons are on the right.</em></p>
 
+## Feature checklist
+
+### Touch input
+
+- [x] Pointer movement with speed-dependent sensitivity and palm rejection.
+- [x] Single-, two- and three-finger taps for left, right and middle click.
+- [x] Tap drag and mechanical press drag for selecting text and moving windows.
+- [x] Two-finger vertical and horizontal scrolling with axis lock.
+- [x] Pinch-to-zoom shortcuts, three-finger swipe shortcuts and an optional three-finger drag mode.
+
+### Device
+
+- [x] BLE HID mouse and keyboard, saved pairing, reconnection and host selection.
+- [x] Color status display, A/B settings menu, persistent settings and touch suppression while the display is on.
+- [x] Battery operation, USB-C charging and battery level reporting over BLE.
+- [x] Local USB status and command console.
+- [x] Printable case, editable CAD and wiring diagram.
+
+### To verify on hardware
+
+- [ ] Switch between two paired hosts and check reconnection in both directions.
+- [ ] Verify optional three-finger drag on the TM2334 and test pointer, scrolling and pairing on macOS and Linux.
+- [ ] Verify wall-adapter and power-bank detection with the optional VBUS input.
+- [ ] Measure charge current, idle current and battery life.
+
 ## Wiring and parts
 
 **Use these PS/2 pins for the S3 build. Connect TM2334 CLK to GPIO4 and DATA to GPIO5.** Use the silkscreen to locate the physical pads. The prototype TM2334 FPC uses +3VS, CLK, DATA and GND on pins 1 through 4. Check Pin 1 on your module. MSP0961 SCL and SDA are SPI SCK and MOSI.
