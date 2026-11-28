@@ -4,6 +4,12 @@
 
 基于 ESP32-S3 SuperMini 和 Synaptics TM2334 的超薄蓝牙触摸板。内置彩色状态屏、两颗功能键和锂电池，支持蓝牙主机切换，外壳可 3D 打印。
 
+## 起因
+
+我从淘宝上买了个旧的联想 S41 笔记本上的拆机触摸板 TM2334，带邮费只要 16 块钱。我想做一个蓝牙触摸板，可以连接到手机或者电脑上使用。这个触摸板属于点击板（clickpad），不是传统的按键式触摸板，所以我需要一个模块来模拟鼠标左键和右键。最近看ESP32 S3 SuperMini也太小了，之前想用普通的ESP32来着，做出来的成品比较大，不喜欢，再加上AI能力也不行，现在基本上都让AI干就行了。
+
+目前的大多数笔记本触控板由 Synaptics 制造，通常使用 PS/2 接口。默认情况下（即在没有任何特殊驱动程序的情况下），它们通常可以模拟常规的 PS/2 鼠标，即可以报告手指移动和按钮点击，但仅此而已。要实现我们通常在笔记本电脑上用到的多指手势，我们需要自己实现。
+
 ## 实物演示
 
 <p align="center">
@@ -31,7 +37,7 @@
 
 ### 设备功能
 
-- [x] BLE HID 鼠标与键盘、配对记录、自动重连和主机选择。
+- [x] BLE HID 鼠标与键盘、配对记录、自动重连和主机选择。实机已通过多设备添加及切换测试。
 - [x] 彩屏状态、A／B 设置、配置持久化和亮屏时屏蔽触摸。
 - [x] 电池供电、USB-C 充电和 BLE 电量上报。
 - [x] USB 网页状态读取与命令发送。
@@ -39,14 +45,13 @@
 
 ### 待实机验证
 
-- [ ] 在两台已配对主机之间双向切换，验证重连。
 - [ ] 验证 TM2334 的可选三指拖动，以及 macOS、Linux 上的指针、滚动和配对。
 - [ ] 接入可选 VBUS 检测后，验证墙插和充电宝识别。
 - [ ] 测量充电电流、空闲电流与续航。
 
 ## 接线与物料
 
-**S3 接线以这组引脚为准。TM2334 的 CLK 接 GPIO4，DATA 接 GPIO5。** 图中的位置用于标识信号名，焊盘布局以实物丝印为准。首样 TM2334 的 FPC 第 1～4 脚依次为 +3VS、CLK、DATA、GND，接线前确认 Pin 1。MSP0961 的 SCL 和 SDA 分别是 SPI SCK 和 MOSI。
+**S3 接线以这组引脚为准。TM2334 的 CLK 接 GPIO4，DATA 接 GPIO5。** 图中的位置用于标识信号名，焊盘布局以实物丝印为准。排线座和测试焊盘的对应关系见下方 TM2334 标注。MSP0961 的 SCL 和 SDA 分别是 SPI SCK 和 MOSI。
 
 ![ESP32-S3 超薄蓝牙触摸板接线示意图](hardware/wiring/s3-wiring.png)
 
@@ -59,6 +64,25 @@
 | 按键 | A → GPIO2，B → GPIO9，按下时接 GND。GPIO13 对应第三个机械位置，可留空 |
 | 电量检测 | GPIO1 接 220 kΩ／100 kΩ 分压中点，100 nF 并接到 GND |
 | 电源 | TFT VCC 和 TM2334 +3VS 接 3V3。所有模块共地 |
+
+### 认识 TM2334
+
+首样用的是联想 **S41 拆机触摸板**。购买时可以搜 `联想 S41 TM2334 触摸板` 或 PCB 编号 `920-002382-01`，并让卖家提供背面照片核对。下面标注的是 **920-002382-01 Rev A**，板上保留了原有的机械点击开关 **SW1**。这块板使用 **3.3 V PS/2**，接到 SuperMini 的 3V3 和两个 GPIO 后，由固件读取坐标、触点和点击。
+
+[![TM2334 背面蓝图，标出 T6、T8、T22、T23 和 J1 引脚](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
+
+[查看高清实拍标注](assets/tm2334-pinout-photo.webp)
+
+可以用六芯、1.0 mm 间距的 FPC 排线接 **J1**，也可以飞线焊到对应测试焊盘。按图中 **PCB 背面朝上** 的视角，J1 的 **Pin 1 在最右侧**。换一块板时先对照丝印和照片，再断电用通断档核对焊盘。[拆机与 PS/2 协议记录](https://gwliang.com/posts/esp32-touchpad/)
+
+| 信号 | 测试焊盘 | J1 | ESP32-S3 SuperMini |
+| --- | --- | --- | --- |
+| VCC | **T22** | 1 | **3V3** |
+| PS/2 CLK | **T6** | 2 | **GPIO4** |
+| PS/2 DATA | **T8** | 3 | **GPIO5** |
+| GND | **T23**，图中方形金色焊盘 | 4 | **GND** |
+| SMB CLK | — | 5 | 悬空 |
+| SMB DATA | — | 6 | 悬空 |
 
 ### 物料
 
@@ -89,6 +113,8 @@ pio run -d s3 -e s3-supermini -t upload --upload-port COM5
 ## 外壳打印与装配
 
 四螺钉版外壳 CAD 外廓为 **106.62 × 71.67 × 9.20 mm**，含拨杆的宽度为 72.37 mm。外壳有三个机械按键位置，这版固件使用 A 和 B。
+
+MakerWorld 已发布外壳打印文件，可在[中国站](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke)或[国际站](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case)下载。
 
 [中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.jpg)
 
@@ -201,7 +227,7 @@ g++ -std=c++11 -Wall -Wextra -Is3/src s3/src/touch_gestures.cpp s3/test/host/ges
 .\gesture-tests
 ~~~
 
-原型实机已验证 Windows 自动回连、单指移动和轻点、轻点拖选、双指滚动、A／B 菜单、配对窗口取消后保留旧记录，以及亮屏时屏蔽触摸。双主机切换、实际充电电流、整机续航和其他系统兼容性仍待验证。
+原型实机已验证 Windows 自动回连、单指移动和轻点、轻点拖选、双指滚动、A／B 菜单、配对窗口取消后保留旧记录，以及亮屏时屏蔽触摸。添加多台蓝牙主机并在配对设备之间切换也已通过实机测试。实际充电电流、整机续航和其他系统兼容性仍待验证。
 
 ## 致谢与许可证
 

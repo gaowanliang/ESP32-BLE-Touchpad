@@ -4,6 +4,12 @@ English · [简体中文](README.zh-CN.md)
 
 A slim Bluetooth touchpad built around the ESP32-S3 SuperMini and Synaptics TM2334, with a color status display, two buttons, a rechargeable battery, quick Bluetooth host selection and a 3D-printable enclosure.
 
+## Motivation
+
+I bought a used TM2334 touchpad pulled from a Lenovo S41 laptop on Taobao for 16 yuan, including shipping. I wanted to turn it into a Bluetooth touchpad for a phone or computer. The TM2334 is a clickpad with a pressable surface, so I needed electronics to translate its input into left and right mouse clicks. The earlier build with a regular ESP32 was bulkier than I wanted. Seeing how small the ESP32-S3 SuperMini was made me revisit the project. The AI tools I had back then were also less capable. This time I could let AI handle much of the work.
+
+Many laptop touchpads of that generation, including this Synaptics unit, used PS/2. In basic mouse mode they report pointer movement and clicks. The firmware reads the touchpad's extended reports to implement the multitouch gestures I wanted.
+
 ## Prototype demo
 
 <p align="center">
@@ -31,7 +37,7 @@ A slim Bluetooth touchpad built around the ESP32-S3 SuperMini and Synaptics TM23
 
 ### Device
 
-- [x] BLE HID mouse and keyboard, saved pairing, reconnection and host selection.
+- [x] BLE HID mouse and keyboard, saved pairing, reconnection and host selection. Adding multiple hosts and switching between them have been tested on the prototype.
 - [x] Color status display, A/B settings menu, persistent settings and touch suppression while the display is on.
 - [x] Battery operation, USB-C charging and battery level reporting over BLE.
 - [x] Local USB status and command console.
@@ -39,14 +45,13 @@ A slim Bluetooth touchpad built around the ESP32-S3 SuperMini and Synaptics TM23
 
 ### To verify on hardware
 
-- [ ] Switch between two paired hosts and check reconnection in both directions.
 - [ ] Verify optional three-finger drag on the TM2334 and test pointer, scrolling and pairing on macOS and Linux.
 - [ ] Verify wall-adapter and power-bank detection with the optional VBUS input.
 - [ ] Measure charge current, idle current and battery life.
 
 ## Wiring and parts
 
-**Use these PS/2 pins for the S3 build. Connect TM2334 CLK to GPIO4 and DATA to GPIO5.** Use the silkscreen to locate the physical pads. The prototype TM2334 FPC uses +3VS, CLK, DATA and GND on pins 1 through 4. Check Pin 1 on your module. MSP0961 SCL and SDA are SPI SCK and MOSI.
+**Use these PS/2 pins for the S3 build. Connect TM2334 CLK to GPIO4 and DATA to GPIO5.** Use the silkscreen to locate the physical pads. See the TM2334 pinout below for the connector and test pads. MSP0961 SCL and SDA are SPI SCK and MOSI.
 
 ![ESP32-S3 slim Bluetooth touchpad wiring diagram](hardware/wiring/s3-wiring.en.png)
 
@@ -59,6 +64,25 @@ A slim Bluetooth touchpad built around the ESP32-S3 SuperMini and Synaptics TM23
 | Buttons | A → GPIO2, B → GPIO9. Press to ground. GPIO13 is the third mechanical position and can be left open |
 | Battery sense | GPIO1 connects to the 220 kΩ / 100 kΩ divider midpoint, bypassed to ground by 100 nF |
 | Power | TFT VCC and TM2334 +3VS connect to 3V3. All modules share ground |
+
+### Identifying the TM2334
+
+The prototype uses a **Lenovo S41 donor touchpad**. Look for `Lenovo S41 TM2334 touchpad` or PCB number `920-002382-01`, and ask for a back-side photo to confirm the layout. The board shown here is **920-002382-01 Rev A**, with its original mechanical **SW1** click switch. This board uses **3.3 V PS/2**. The firmware reads its coordinates, contacts and click input through two SuperMini GPIOs.
+
+[![TM2334 PCB blueprint with the T6, T8, T22 and T23 test pads and J1 pinout](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
+
+[Open the annotated high-resolution photo](assets/tm2334-pinout-photo.webp)
+
+Use either a six-conductor, 1.0 mm-pitch FPC cable on **J1** or solder wires to the corresponding test pads. With the **back of the PCB facing up** as shown, **Pin 1 is at the far right of J1**. For another board, compare the silkscreen and layout, then check continuity with power disconnected. [Original teardown and PS/2 notes](https://gwliang.com/en/posts/esp32-touchpad/)
+
+| Signal | Test pad | J1 | ESP32-S3 SuperMini |
+| --- | --- | --- | --- |
+| VCC | **T22** | 1 | **3V3** |
+| PS/2 CLK | **T6** | 2 | **GPIO4** |
+| PS/2 DATA | **T8** | 3 | **GPIO5** |
+| GND | **T23**, the square gold pad | 4 | **GND** |
+| SMB CLK | — | 5 | Leave unconnected |
+| SMB DATA | — | 6 | Leave unconnected |
 
 ### Parts
 
@@ -89,6 +113,8 @@ Replace `COM5` with the device's port. The standard upload uses the project's pa
 ## Enclosure and assembly
 
 The four-screw case measures **106.62 × 71.67 × 9.20 mm**, or 72.37 mm wide including the slider. The shell has three mechanical button positions. The firmware uses A and B.
+
+MakerWorld print files are available on the [international site](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case) and the [mainland China site](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke).
 
 [Frame STL](hardware/enclosure/Case_frame.stl) · [Cover STL](hardware/enclosure/Service_cover.stl) · [Frame STEP](hardware/enclosure/Case_frame.step) · [Cover STEP](hardware/enclosure/Service_cover.step) · [Display DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery source](hardware/enclosure/tm2334_case.py) · [CAD preview](hardware/enclosure/preview.jpg)
 
@@ -203,7 +229,7 @@ g++ -std=c++11 -Wall -Wextra -Is3/src s3/src/touch_gestures.cpp s3/test/host/ges
 .\gesture-tests
 ~~~
 
-The prototype was checked with Windows for automatic reconnection, pointer movement, taps, tap drag, two-finger scrolling, A/B menus, bond retention after canceling the pairing window, and suppression of touch while the display is lit. Two-host switching, actual charge current, battery life and compatibility with other systems await hardware validation.
+The prototype was checked with Windows for automatic reconnection, pointer movement, taps, tap drag, two-finger scrolling, A/B menus, bond retention after canceling the pairing window, and suppression of touch while the display is lit. Adding multiple Bluetooth hosts and switching between paired hosts were also tested on the prototype. Actual charge current, battery life and compatibility with other systems await hardware validation.
 
 ## Credits and licenses
 
