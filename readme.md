@@ -69,9 +69,11 @@ Many laptop touchpads of that generation, including this Synaptics unit, used PS
 
 The prototype uses a **Lenovo S41 donor touchpad**. Look for `Lenovo S41 TM2334 touchpad` or PCB number `920-002382-01`, and ask for a back-side photo to confirm the layout. The board shown here is **920-002382-01 Rev A**, with its original mechanical **SW1** click switch. This board uses **3.3 V PS/2**. The firmware reads its coordinates, contacts and click input through two SuperMini GPIOs.
 
-[![TM2334 PCB blueprint with the T6, T8, T22 and T23 test pads and J1 pinout](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
+[![TM2334 PCB blueprint with the test pads, right-side ground strip and J1 pinout](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
 
-[Open the annotated high-resolution photo](assets/tm2334-pinout-photo.webp)
+[![Annotated TM2334 PCB photo with the test pads, FPC connector and right-side ground strip](assets/tm2334-pinout-photo.webp)](assets/tm2334-pinout-photo.webp)
+
+*Click the photo to view it at 4096 × 3072.*
 
 Use either a six-conductor, 1.0 mm-pitch FPC cable on **J1** or solder wires to the corresponding test pads. With the **back of the PCB facing up** as shown, **Pin 1 is at the far right of J1**. For another board, compare the silkscreen and layout, then check continuity with power disconnected. [Original teardown and PS/2 notes](https://gwliang.com/en/posts/esp32-touchpad/)
 
@@ -80,7 +82,7 @@ Use either a six-conductor, 1.0 mm-pitch FPC cable on **J1** or solder wires to 
 | VCC | **T22** | 1 | **3V3** |
 | PS/2 CLK | **T6** | 2 | **GPIO4** |
 | PS/2 DATA | **T8** | 3 | **GPIO5** |
-| GND | **T23**, the square gold pad | 4 | **GND** |
+| GND | **T23** (square pad) or the **long strip on the right side** | 4 | **GND** |
 | SMB CLK | — | 5 | Leave unconnected |
 | SMB DATA | — | 6 | Leave unconnected |
 

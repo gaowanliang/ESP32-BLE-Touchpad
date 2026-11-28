@@ -69,9 +69,11 @@
 
 首样用的是联想 **S41 拆机触摸板**。购买时可以搜 `联想 S41 TM2334 触摸板` 或 PCB 编号 `920-002382-01`，并让卖家提供背面照片核对。下面标注的是 **920-002382-01 Rev A**，板上保留了原有的机械点击开关 **SW1**。这块板使用 **3.3 V PS/2**，接到 SuperMini 的 3V3 和两个 GPIO 后，由固件读取坐标、触点和点击。
 
-[![TM2334 背面蓝图，标出 T6、T8、T22、T23 和 J1 引脚](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
+[![TM2334 背面蓝图，标出测试焊盘、右侧长条 GND 和 J1 引脚](assets/tm2334-blueprint.webp)](assets/tm2334-blueprint.webp)
 
-[查看高清实拍标注](assets/tm2334-pinout-photo.webp)
+[![TM2334 背面高清实拍，标出测试焊盘、排线座和右侧长条 GND](assets/tm2334-pinout-photo.webp)](assets/tm2334-pinout-photo.webp)
+
+*点击实拍图查看 4096 × 3072 原尺寸。*
 
 可以用六芯、1.0 mm 间距的 FPC 排线接 **J1**，也可以飞线焊到对应测试焊盘。按图中 **PCB 背面朝上** 的视角，J1 的 **Pin 1 在最右侧**。换一块板时先对照丝印和照片，再断电用通断档核对焊盘。[拆机与 PS/2 协议记录](https://gwliang.com/posts/esp32-touchpad/)
 
@@ -80,7 +82,7 @@
 | VCC | **T22** | 1 | **3V3** |
 | PS/2 CLK | **T6** | 2 | **GPIO4** |
 | PS/2 DATA | **T8** | 3 | **GPIO5** |
-| GND | **T23**，图中方形金色焊盘 | 4 | **GND** |
+| GND | **T23**（方形焊盘）或 **PCB 右侧长条焊盘** | 4 | **GND** |
 | SMB CLK | — | 5 | 悬空 |
 | SMB DATA | — | 6 | 悬空 |
 
