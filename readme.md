@@ -70,6 +70,7 @@ Many laptop touchpads of that generation, including this Synaptics unit, used PS
 | Buttons | A → GPIO2, B → GPIO9. Press to ground. GPIO13 is the third mechanical position and can be left open |
 | Battery sense | GPIO1 connects to the 220 kΩ / 100 kΩ divider midpoint, bypassed to ground by 100 nF |
 | Power | TFT VCC and TM2334 +3VS connect to 3V3. All modules share ground |
+P.S.: There are three buttons up there, but only two of them work because I didn't solder them properly. I'm too lazy to fix it, so I'll just use it like this for now.
 
 ### Identifying the TM2334
 
@@ -91,6 +92,7 @@ Use either a six-conductor, 1.0 mm-pitch FPC cable on **J1** or solder wires to 
 | GND | **T23** (square pad) or the **long strip on the right side** | 4 | **GND** |
 | SMB CLK | — | 5 | Leave unconnected |
 | SMB DATA | — | 6 | Leave unconnected |
+
 
 ### Parts
 
