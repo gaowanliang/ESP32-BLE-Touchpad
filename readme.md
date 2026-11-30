@@ -139,7 +139,11 @@ The four-screw case measures **106.62 × 71.67 × 9.20 mm**, or 72.37 mm wide in
 
 MakerWorld print files are available on the [international site](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case) and the [mainland China site](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke).
 
+<<<<<<< HEAD
 [Frame STL](hardware/enclosure/Case_frame.stl) · [Cover STL](hardware/enclosure/Service_cover.stl) · [Frame STEP](hardware/enclosure/Case_frame.step) · [Cover STEP](hardware/enclosure/Service_cover.step) · [Display DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery source](hardware/enclosure/tm2334_case.py) · [CAD preview](hardware/enclosure/preview.webp) · [Blender File](hardware/enclosure/TM2334_Three_Button.blend)
+=======
+[Frame STL](hardware/enclosure/Case_frame.stl) · [Cover STL](hardware/enclosure/Service_cover.stl) · [Frame STEP](hardware/enclosure/Case_frame.step) · [Cover STEP](hardware/enclosure/Service_cover.step) · [Display DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery source](hardware/enclosure/tm2334_case.py) · [CAD preview](hardware/enclosure/preview.webp)
+>>>>>>> f572f954f32487bbbd84aafedac64cc3b13532c7
 
 ### Assembly order
 

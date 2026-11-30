@@ -138,7 +138,11 @@ pio run -d s3 -e s3-supermini -t upload --upload-port COM5
 
 MakerWorld 已发布外壳打印文件，可在[中国站](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke)或[国际站](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case)下载。
 
+<<<<<<< HEAD
 [中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.webp) · [Blender 文件](hardware/enclosure/TM2334_Three_Button.blend)
+=======
+[中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.webp)
+>>>>>>> f572f954f32487bbbd84aafedac64cc3b13532c7
 
 ### 装配顺序
 
