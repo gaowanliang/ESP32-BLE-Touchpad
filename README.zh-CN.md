@@ -70,7 +70,8 @@
 | 按键 | A → GPIO2，B → GPIO9，按下时接 GND。GPIO13 对应第三个机械位置，可留空 |
 | 电量检测 | GPIO1 接 220 kΩ／100 kΩ 分压中点，100 nF 并接到 GND |
 | 电源 | TFT VCC 和 TM2334 +3VS 接 3V3。所有模块共地 |
-PS: 上面有三个按钮，但是只有lian
+
+PS: 上面有三个按钮，但是只有两个起作用的原因是 **我没焊好** ，懒得改了，就这样先用着吧。
 
 ### 认识 TM2334
 
@@ -138,11 +139,7 @@ pio run -d s3 -e s3-supermini -t upload --upload-port COM5
 
 MakerWorld 已发布外壳打印文件，可在[中国站](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke)或[国际站](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case)下载。
 
-<<<<<<< HEAD
 [中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.webp) · [Blender 文件](hardware/enclosure/TM2334_Three_Button.blend)
-=======
-[中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.webp)
->>>>>>> f572f954f32487bbbd84aafedac64cc3b13532c7
 
 ### 装配顺序
 
