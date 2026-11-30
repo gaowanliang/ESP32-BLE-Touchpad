@@ -19,11 +19,17 @@ Many laptop touchpads of that generation, including this Synaptics unit, used PS
 <p align="center"><a href="assets/demo.mp4">Open the full demo with sound (39 seconds · MP4)</a></p>
 
 <p align="center">
-  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="Front touch surface" width="240"></a>
-  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="Rear cover with the status screen and buttons" width="240"></a>
+  <a href="assets/1.webp"><img src="assets/1.webp" alt="Front touch surface" width="240"></a>
+  <a href="assets/2.webp"><img src="assets/2.webp" alt="Rear cover with the status screen and buttons" width="240"></a>
 </p>
 
 <p align="center"><em>The touch surface is on the left. The rear cover, display and buttons are on the right.</em></p>
+
+<p align="center">
+  <a href="assets/prototype-display-and-buttons.webp"><img src="assets/prototype-display-and-buttons.webp" alt="Working prototype with the status display lit next to three button positions in the translucent cover" width="560"></a>
+</p>
+
+<p align="center"><em>The translucent prototype cover with the display showing an active Bluetooth connection.</em></p>
 
 ## Feature checklist
 
@@ -53,7 +59,7 @@ Many laptop touchpads of that generation, including this Synaptics unit, used PS
 
 **Use these PS/2 pins for the S3 build. Connect TM2334 CLK to GPIO4 and DATA to GPIO5.** Use the silkscreen to locate the physical pads. See the TM2334 pinout below for the connector and test pads. MSP0961 SCL and SDA are SPI SCK and MOSI.
 
-![ESP32-S3 slim Bluetooth touchpad wiring diagram](hardware/wiring/s3-wiring.en.png)
+![ESP32-S3 slim Bluetooth touchpad wiring diagram](hardware/wiring/s3-wiring.en.webp)
 
 [Editable wiring diagram (SVG)](hardware/wiring/s3-wiring.en.svg)
 
@@ -88,18 +94,31 @@ Use either a six-conductor, 1.0 mm-pitch FPC cable on **J1** or solder wires to 
 
 ### Parts
 
-| Qty. | Part | Specification |
+Quantities are for one unit. The listed models are the prototype parts. For substitutes, check the interface, shape and enclosure fit.
+
+| Qty. | Part | What to look for |
 | ---: | --- | --- |
-| 1 | Controller | ESP32-S3 SuperMini with USB-C and a single-cell charger. The prototype has 4 MB of flash |
-| 1 | Touchpad | Synaptics TM2334, 3.3 V PS/2, with its original touch surface and mechanical click |
-| 1 | Display | MSP0961, 0.96-inch IPS, ST7735S, 80 × 160, eight-pin SPI, without headers |
-| 1 | Battery | Protected 423450, single-cell 3.7 V nominal, 800 mAh. Prototype pack with protection board is approximately 51 × 34 × 4.2 mm |
-| 2 | Tactile switches | 6 × 6 × 2.5 mm for A and B. The case also has a location for the former C button |
-| 1 | Power switch | SPDT. Battery positive goes to common, one throw to B+, and the other is left open |
-| 1 each | ADC divider | 220 kΩ, 100 kΩ and 100 nF. Connect the divider after the switch |
-| 2 if needed | PS/2 pull-ups | Separate 4.7 kΩ resistors from CLK and DATA to 3V3 if the module lacks suitable pull-ups |
-| 4 | Cover screws | M2 × 4, 90° countersunk, 4 mm overall length including the head |
-| As needed | Assembly supplies | Thin insulated wire, thin insulating pad and removable battery tape |
+| 1 | Controller board | Compact ESP32-S3 SuperMini board with USB-C, a single-cell Li-ion charger and battery solder pads. Leave the pin headers off. The prototype has 4 MB of flash. |
+| 1 | Touchpad | Synaptics TM2334 from a Lenovo S41, with the original touch surface and mechanical click switch. It uses 3.3 V PS/2. |
+| 1 | IPS TFT display module | 0.96-inch, 80 × 160, eight-pin SPI at 3.3 V. Small blue PCB without a soldered header. The prototype uses an MSP0961 (ST7735S). The enclosure fits a 30.00 × 24.04 mm PCB. |
+| 1 | Battery | Flat single-cell Li-ion pouch pack, 3.7 V nominal, with leads and a protection board. The 423450 prototype pack is 800 mAh and approximately 51 × 34 × 4.2 mm including protection. |
+| 2 | Tactile switches | **6 × 6 × 2.5 mm**, with a low square body, round top plunger and four surface-mount terminals. Install one each for A and B. The third position can stay empty. |
+| 1 | Power slide switch | Two-position SPDT switch with three through-hole terminals and a metal body approximately 8.8 × 4.5 mm. The 4 mm black actuator protrudes from the side of the case. |
+| 1 each | 220 kΩ and 100 kΩ resistors | Small axial leaded resistors for the battery sense voltage divider. Connect the divider to B+ after the switch. |
+| 1 | 100 nF ceramic capacitor | Small leaded ceramic disc, often marked 104. Connect it between the ADC input and ground. |
+| 0–2 | 4.7 kΩ resistors | Optional. Add one pull-up to 3V3 per CLK or DATA line if it lacks a suitable pull-up. |
+| As needed | Thin insulated wire | For soldering the modules and switches. A 6-conductor FPC cable with a 1.0 mm pitch is an alternative for touchpad connector J1. |
+| 1 set | 3D-printed enclosure | One frame and one rear cover. |
+| 4 | Cover screws | M2 × 4 mm, 90° countersunk. The 4 mm is the overall length including the head. |
+| As needed | Thin insulating pad and tapes | Use an approximately 0.2 mm insulating pad at the controller retaining post, removable insulating tape for the display and a stretch-release strip for the battery. |
+
+**Component photos** (click to enlarge)
+
+<p align="center">
+  <a href="assets/bom-reference/display-module-en.webp"><img src="assets/bom-reference/display-module-en.webp" alt="IPS TFT module front and back, pin order and fit dimensions" width="270"></a>
+  <a href="assets/bom-reference/power-slide-switch-en.webp"><img src="assets/bom-reference/power-slide-switch-en.webp" alt="Power slide switch shape and actuator dimensions" width="270"></a>
+  <a href="assets/bom-reference/tactile-switch-en.webp"><img src="assets/bom-reference/tactile-switch-en.webp" alt="Tactile switch top and underside with the 2.5 mm height" width="270"></a>
+</p>
 
 ## Build and flash
 
@@ -118,15 +137,15 @@ The four-screw case measures **106.62 × 71.67 × 9.20 mm**, or 72.37 mm wide in
 
 MakerWorld print files are available on the [international site](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case) and the [mainland China site](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke).
 
-[Frame STL](hardware/enclosure/Case_frame.stl) · [Cover STL](hardware/enclosure/Service_cover.stl) · [Frame STEP](hardware/enclosure/Case_frame.step) · [Cover STEP](hardware/enclosure/Service_cover.step) · [Display DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery source](hardware/enclosure/tm2334_case.py) · [CAD preview](hardware/enclosure/preview.jpg)
+[Frame STL](hardware/enclosure/Case_frame.stl) · [Cover STL](hardware/enclosure/Service_cover.stl) · [Frame STEP](hardware/enclosure/Case_frame.step) · [Cover STEP](hardware/enclosure/Service_cover.step) · [Display DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery source](hardware/enclosure/tm2334_case.py) · [CAD preview](hardware/enclosure/preview.webp)
 
 ### Assembly order
 
 <p align="center">
-  <a href="assets/3.jpeg"><img src="assets/3.jpeg" alt="Opened prototype showing the battery, controller, switches and hand wiring" width="400"></a>
+  <a href="assets/3.webp"><img src="assets/3.webp" alt="Opened prototype showing the battery, controller, switches and hand wiring" width="400"></a>
 </p>
 
-<p align="center"><em>Prototype with the cover lifted. Leave service slack in the display and battery leads.</em></p>
+<p align="center"><em>Early prototype with the cover lifted. The current build uses buttons A and B. Leave slack in the display and battery leads so the cover can lift.</em></p>
 
 1. Flash the controller over USB and check BLE and serial. Power down before adding the display and touchpad. After powering up, check the 3V3 and GND rails, then check the display colors, orientation and edges.
 2. Wire A and B, then test short and long presses. A four-pin tactile switch has two contact groups. Use one terminal from each group, with one connected to GPIO and the other to ground. New builds can leave the former C input, GPIO13, unconnected.

@@ -19,11 +19,17 @@
 <p align="center"><a href="assets/demo.mp4">打开完整有声视频（39 秒 · MP4）</a></p>
 
 <p align="center">
-  <a href="assets/1.jpg"><img src="assets/1.jpg" alt="触摸板正面" width="240"></a>
-  <a href="assets/2.jpg"><img src="assets/2.jpg" alt="带状态屏和按键的后盖" width="240"></a>
+  <a href="assets/1.webp"><img src="assets/1.webp" alt="触摸板正面" width="240"></a>
+  <a href="assets/2.webp"><img src="assets/2.webp" alt="带状态屏和按键的后盖" width="240"></a>
 </p>
 
 <p align="center"><em>左图是完整触摸面，右图是后盖、彩屏与按键。</em></p>
+
+<p align="center">
+  <a href="assets/prototype-display-and-buttons.webp"><img src="assets/prototype-display-and-buttons.webp" alt="透明后盖样机的彩屏亮起，旁边是三个按键位置" width="560"></a>
+</p>
+
+<p align="center"><em>透明后盖样机，彩屏显示蓝牙已连接。</em></p>
 
 ## 功能清单
 
@@ -53,7 +59,7 @@
 
 **S3 接线以这组引脚为准。TM2334 的 CLK 接 GPIO4，DATA 接 GPIO5。** 图中的位置用于标识信号名，焊盘布局以实物丝印为准。排线座和测试焊盘的对应关系见下方 TM2334 标注。MSP0961 的 SCL 和 SDA 分别是 SPI SCK 和 MOSI。
 
-![ESP32-S3 超薄蓝牙触摸板接线示意图](hardware/wiring/s3-wiring.png)
+![ESP32-S3 超薄蓝牙触摸板接线示意图](hardware/wiring/s3-wiring.webp)
 
 [可编辑接线图（SVG）](hardware/wiring/s3-wiring.svg)
 
@@ -88,18 +94,31 @@
 
 ### 物料
 
-| 数量 | 部件 | 规格及用途 |
+每台所需的物料如下。表中型号是首样参考，选替代件时请核对接口、外形和外壳配合尺寸。
+
+| 数量 | 部件 | 外形与选型要点 |
 | ---: | --- | --- |
-| 1 | 主控 | ESP32-S3 SuperMini，USB-C、单节电池充电电路，首样为 4 MB Flash |
-| 1 | 触摸板 | Synaptics TM2334，3.3 V PS/2，保留原触摸面和机械点击 |
-| 1 | 显示屏 | MSP0961，0.96 英寸 IPS，ST7735S，80 × 160，8 针 SPI，无排针 |
-| 1 | 电池 | 423450，单节 3.7 V 标称、800 mAh，带保护板，首样含保护板约 51 × 34 × 4.2 mm |
-| 2 | 轻触开关 | 6 × 6 × 2.5 mm，A 和 B。外壳另有原 C 键位置 |
-| 1 | 电源开关 | 三脚两档 SPDT，公共端接电池正极，一个档接 B+，另一档悬空 |
-| 各 1 | 电量采样 | 220 kΩ、100 kΩ 和 100 nF。分压接开关后的 B+ |
-| 按需 2 | PS/2 上拉 | 4.7 kΩ。CLK 和 DATA 缺少合适的上拉时分别接到 3V3 |
-| 4 | 后盖螺钉 | M2 × 4，90° 沉头，含头总长 4 mm |
-| 按需 | 装配耗材 | 细绝缘导线、薄绝缘软垫、可拆的电池固定胶条 |
+| 1 | 主控板 | ESP32-S3 SuperMini 小型矩形开发板，带 USB-C、单节锂电充电电路和电池焊盘，装配时不焊排针。首样为 4 MB Flash。 |
+| 1 | 触摸板 | 联想 S41 拆机 Synaptics TM2334，保留完整触摸面和原机械点击开关，使用 3.3 V PS/2。 |
+| 1 | IPS 彩屏模组 | 0.96 英寸、80 × 160、8 针 SPI、3.3 V，蓝色小 PCB，不焊排针。首样为 MSP0961（ST7735S），外壳按 30.00 × 24.04 mm 的 PCB 设计。 |
+| 1 | 锂电池 | 带引线和保护板的扁平软包，单节 3.7 V 标称。首样为 423450、800 mAh，含保护板约 51 × 34 × 4.2 mm。 |
+| 2 | 轻触开关 | **6 × 6 × 2.5 mm**，低矮方形本体，顶部圆形按头，两侧共四个贴片焊脚。A、B 各装一颗，第三个键位可留空。 |
+| 1 | 电源滑动开关 | 三脚两档 SPDT，金属外壳直插款，本体约 8.8 × 4.5 mm，黑色拨杆长 4 mm，从外壳侧面伸出。 |
+| 各 1 | 220 kΩ、100 kΩ 电阻 | 有引脚的小型轴向电阻。两颗组成电池电量检测分压，接在开关后的 B+。 |
+| 1 | 100 nF 陶瓷电容 | 小型有引脚瓷片电容，可用标有 104 的款式，接在 ADC 输入与 GND 之间。 |
+| 0–2 | 4.7 kΩ 电阻 | 可选。CLK 或 DATA 缺少合适的上拉时，各用一颗接到 3V3。 |
+| 按需 | 细绝缘导线 | 用于焊接模块和开关。触摸板 J1 也可以用一条 6 芯、1.0 mm 间距的 FPC 排线。 |
+| 1 套 | 3D 打印外壳 | 中框和后盖各一件。 |
+| 4 | 后盖螺钉 | M2 × 4 mm、90° 沉头，4 mm 为含螺钉头的总长。 |
+| 按需 | 薄绝缘软垫和胶带 | 主控顶柱用约 0.2 mm 的薄绝缘软垫。固定屏幕用可拆绝缘胶带，电池用可拉胶条。 |
+
+**器件外观**（点击查看原图）
+
+<p align="center">
+  <a href="assets/bom-reference/display-module-zh-CN.webp"><img src="assets/bom-reference/display-module-zh-CN.webp" alt="IPS 彩屏模组正反面、引脚和适配尺寸" width="270"></a>
+  <a href="assets/bom-reference/power-slide-switch-zh-CN.webp"><img src="assets/bom-reference/power-slide-switch-zh-CN.webp" alt="电源滑动开关的外形和拨杆尺寸" width="270"></a>
+  <a href="assets/bom-reference/tactile-switch-zh-CN.webp"><img src="assets/bom-reference/tactile-switch-zh-CN.webp" alt="轻触开关顶面、底面和 2.5 mm 高度" width="270"></a>
+</p>
 
 ## 编译与烧录
 
@@ -118,15 +137,15 @@ pio run -d s3 -e s3-supermini -t upload --upload-port COM5
 
 MakerWorld 已发布外壳打印文件，可在[中国站](https://makerworld.com.cn/zh/models/3354208-lan-ya-hong-mo-ban-wai-ke)或[国际站](https://makerworld.com/en/models/3701928-bluetooth-touchpad-case)下载。
 
-[中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.jpg)
+[中框 STL](hardware/enclosure/Case_frame.stl) · [后盖 STL](hardware/enclosure/Service_cover.stl) · [中框 STEP](hardware/enclosure/Case_frame.step) · [后盖 STEP](hardware/enclosure/Service_cover.step) · [屏窗 DXF](hardware/enclosure/LCD_Window.dxf) · [CadQuery 源文件](hardware/enclosure/tm2334_case.py) · [CAD 预览](hardware/enclosure/preview.webp)
 
 ### 装配顺序
 
 <p align="center">
-  <a href="assets/3.jpeg"><img src="assets/3.jpeg" alt="实物开盖后可见电池、主控、轻触开关和手焊线束" width="400"></a>
+  <a href="assets/3.webp"><img src="assets/3.webp" alt="实物开盖后可见电池、主控、轻触开关和手焊线束" width="400"></a>
 </p>
 
-<p align="center"><em>开盖实物参考。电池和屏幕引线留有拆盖余量。</em></p>
+<p align="center"><em>早期样机的开盖照片。现版使用 A、B 两键。电池和屏幕引线留有拆盖余量。</em></p>
 
 1. 先用 USB 给主控烧录，确认蓝牙广播和串口，再断电接屏幕与触摸板。第一次上电先检查 3V3 和 GND，确认 TFT 颜色、方向和四边完整。
 2. 接 A、B，并测试短按和长按。四脚轻触开关从两个不同的触点组各接一脚，一脚接 GPIO，另一脚接 GND。GPIO13 是原 C 键位置，这版固件停用，复刻时可空着。
